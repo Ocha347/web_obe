@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INFORMATIKA 2D</title>
+    <style>
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            min-height: calc(100vh - 30px);
+            /* Latar belakang utama gelap */
+            background-color: #121212; 
+            color: #e0e0e0;
+            box-sizing: border-box;
+        }
+
+        
+        .box {
+            background-color: #1e1e1e; 
+            color: #00BFFF; 
+            text-align: center;
+            font-weight: bold;
+            font-size: 20px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            border: 1px solid #2d2d2d;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+       
+        .box:hover {
+            background-color: #00BFFF;
+            color: #121212; 
+            box-shadow: 0 8px 20px rgba(0, 191, 255, 0.3);
+            transform: translateY(-2px);
+            border-color: #00BFFF;
+        }
+
+       
+        header {
+            height: 90px;
+            margin-bottom: 12px;
+            font-size: 28px;
+            letter-spacing: 2px;
+        }
+
+        /* Navigation */
+        nav {
+            height: 60px;
+            margin-bottom: 12px;
+            gap: 15px;
+        }
+
+        
+        .nav-item {
+            color: #00BFFF;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 16px;
+            transition: all 0.2s;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        
+        .nav-item:hover, .nav-item.active {
+            background-color: #00BFFF;
+            color: #121212;
+        }
+
+        
+        .main-container {
+            display: flex;
+            flex: 1;
+            gap: 12px;
+            margin-bottom: 12px;
+            overflow: hidden;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 220px;
+            flex-direction: column;
+            justify-content: flex-start;
+            padding: 20px 10px;
+            box-sizing: border-box;
+            gap: 15px;
+        }
+
+        /* Animasi Sembunyikan Sidebar */
+        .sidebar.collapsed {
+            width: 0;
+            padding: 20px 0;
+            overflow: hidden;
+            margin-right: -12px;
+            opacity: 0;
+            pointer-events: none;
+            border: none;
+        }
+
+        /* Tombol di dalam Sidebar */
+        .sidebar-btn {
+            background: #2d2d2d;
+            color: #e0e0e0;
+            border: 1px solid #444;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.2s;
+            width: 80%;
+        }
+
+        .sidebar-btn:hover {
+            background: #00BFFF;
+            color: #121212;
+            border-color: #00BFFF;
+            transform: scale(1.05);
+        }
+
+        /* Content */
+        .content {
+            flex: 1;
+            flex-direction: column;
+            padding: 30px;
+            font-size: 18px;
+            font-weight: normal;
+            align-items: flex-start; /* Teks rata kiri di dalam kotak */
+            text-align: left;
+        }
+
+        /* Saat content di-hover, teks p mencerah */
+        .content:hover #content-body {
+            color: #121212;
+        }
+
+        .content h2 {
+            margin-top: 0;
+            font-size: 32px;
+            font-weight: bold;
+        }
+
+        #content-body {
+            color: #aaaaaa;
+            transition: color 0.3s;
+        }
+
+        /* Footer */
+        footer {
+            height: 80px;
+            font-size: 14px;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        /* Tombol Toggle Sidebar Utama */
+        .toggle-main {
+            background-color: #00BFFF;
+            color: #121212;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-bottom: 15px;
+            align-self: flex-start;
+            font-weight: bold;
+            transition: all 0.2s;
+            box-shadow: 0 4px 10px rgba(0, 191, 255, 0.2);
+        }
+        .toggle-main:hover {
+            background-color: #009acc;
+            transform: scale(1.02);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Tombol Utama Pengendali Sidebar -->
+    <button class="toggle-main" onclick="toggleSidebar()">☰ Toggle Sidebar</button>
+
+    <!-- HEADER -->
+    <header class="box">HEADER</header>
+
+    <!-- NAVIGATION -->
+    <nav class="box">
+        <span class="nav-item active" onclick="changeContent('Beranda', 'Selamat datang di tema gelap! Klik menu navigasi lain untuk melihat transisi konten.')">NAVIGATION</span>
+        <span class="nav-item" onclick="changeContent('Profil', 'Mode Gelap ini menggunakan warna dasar #121212 yang mematuhi standar kenyamanan mata (Material Design).')">PROFIL</span>
+        <span class="nav-item" onclick="changeContent('Layanan', 'Semua kotak dibekali efek hover bersinar (glow effect) berbasis warna neon deep sky blue.')">LAYANAN</span>
+    </nav>
+
+    <!-- BAGIAN TENGAH -->
+    <div class="main-container">
+        <!-- SIDEBAR -->
+        <aside class="box sidebar" id="sidebar">
+            <div style="margin-bottom: 10px;">SIDEBAR</div>
+            <button class="sidebar-btn" onclick="window.location.href='ex.html'">Widget 1</button>
+          Widget 2</button>
+        </aside>
+        
+        <!-- CONTENT -->
+        <main class="box content" id="content-area">
+            <h2 id="content-title">CONTENT</h2>
+            <p id="content-body">Silakan berinteraksi dengan menu navigasi di atas atau tombol toggle untuk memodifikasi halaman bertema dark mode ini secara langsung.</p>
+        </main>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="box">
+        <div>FOOTER &copy; 2026</div>
+        <div style="font-size: 12px; font-weight: normal; color: #888;" id="clock">Memuat jam...</div>
+    </footer>
+
+    <!-- --- JAVASCRIPT --- -->
+    <script>
+        function changeContent(title, bodyText) {
+            document.getElementById('content-title').innerText = title;
+            document.getElementById('content-body').innerText = bodyText;
+
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => item.classList.remove('active'));
+            
+            // Pengaman jika memicu fungsi lewat klik langsung teks nav
+            if(event) {
+                event.target.classList.add('active');
+            }
+        }
+
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('collapsed');
+        }
+
+        function updateClock() {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('id-ID');
+            document.getElementById('clock').innerText = "Waktu Sistem: " + timeString;
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+    </script>
+
+</body>
+</html>

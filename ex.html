@@ -1,0 +1,654 @@
+
+                        
+                    <!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MathLab - Universal Math Simulator</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/11.8.0/math.min.js"></script>
+    
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --success: #27ae60;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            font-size: 3rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        header p {
+            margin-top: 10px;
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            background: white;
+            color: var(--primary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .nav-btn:hover, .nav-btn.active {
+            background: var(--accent);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .menu-section {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 900px;
+            margin: 0 auto;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .feature-badge {
+            display: inline-block;
+            background: linear-gradient(90deg, #3498db, #9b59b6);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            color: var(--primary);
+            margin-bottom: 30px;
+            border-bottom: 3px solid var(--secondary);
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            color: var(--primary);
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+        }
+
+        .input-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: var(--secondary);
+        }
+
+        .input-group small {
+            display: block;
+            margin-top: 5px;
+            color: #666;
+        }
+
+        button.action-btn, button.input-btn {
+            padding: 12px 25px;
+            background: linear-gradient(90deg, var(--secondary), var(--accent));
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        button.input-btn {
+            background: var(--primary);
+            margin-left: 10px;
+        }
+
+        button.action-btn:hover, button.input-btn:hover {
+            transform: scale(1.02);
+        }
+
+        .result-box {
+            margin-top: 30px;
+            padding: 20px;
+            background: var(--light);
+            border-radius: 10px;
+        }
+
+        table.matrix-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+
+        table.matrix-table td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: center;
+        }
+
+        table.matrix-table input {
+            width: 80px;
+            padding: 8px;
+            text-align: center;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .step-item {
+            background: white;
+            padding: 10px;
+            margin: 5px 0;
+            border-radius: 5px;
+            border-left: 4px solid var(--secondary);
+        }
+
+        .approach-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        .approach-table th, .approach-table td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: center;
+        }
+
+        .approach-table th {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .solution-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .solution-list li {
+            padding: 10px 15px;
+            margin: 5px 0;
+            background: white;
+            border-radius: 5px;
+            border-left: 4px solid var(--success);
+            font-size: 1.1rem;
+        }
+
+        footer {
+            text-align: center;
+            color: white;
+            margin-top: 40px;
+            opacity: 0.8;
+        }
+
+        .info-box {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            padding: 10px 15px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>MathLab</h1>
+        <p>Universal Math Simulator - 4 Subjects in 1 App</p>
+    </header>
+
+    <nav>
+        <button class="nav-btn active" onclick="showMenu('gauss')">Gauss-Jordan</button>
+        <button class="nav-btn" onclick="showMenu('limit')">Limit Calculator</button>
+    </nav>
+
+    <!-- MENU 1: GAUSS-JORDAN -->
+    <section id="gauss-menu" class="menu-section">
+        <div class="feature-badge">
+            Aljabar Linear + Struktur Data (Stack) + Logika (Validasi)
+        </div>
+        
+        <h2>Sistem Persamaan Linear - Metode Gauss-Jordan</h2>
+        
+        <div class="info-box">
+            <strong>Info:</strong> Masukkan koefisien variabel dan konstanta.<br>
+            Contoh: 2x + y = 5 -&gt; Matriks [2 1 | 5]
+        </div>
+
+        <div class="input-group">
+            <label>Ukuran Matriks (Ordo NxN):</label>
+            <input type="number" id="matrix-size" min="2" max="5" value="2">
+            <button class="input-btn" onclick="createMatrixInput()">Buat Matriks</button>
+        </div>
+
+        <div id="matrix-container"></div>
+
+        <button class="action-btn" onclick="solveGaussJordan()">Selesaikan</button>
+
+        <div class="result-box">
+            <h3>Hasil Solusi:</h3>
+            <div id="gauss-result"></div>
+            <h3>Steps (Struktur Data - Stack):</h3>
+            <div id="gauss-steps"></div>
+        </div>
+    </section>
+
+    <!-- MENU 2: LIMIT CALCULATOR -->
+    <section id="limit-menu" class="menu-section hidden">
+        <div class="feature-badge">
+            Kalkulus + Struktur Data (Array) + Logika (Parsing)
+        </div>
+        
+        <h2>Kalkulus Limit Function</h2>
+
+        <div class="input-group">
+            <label>Masukkan fungsi f(x):</label>
+            <input type="text" id="limit-function" placeholder="contoh: (x^2 - 1)/(x - 1)">
+            <small>Gunakan syntax: x^2, sin(x), cos(x), exp(x), sqrt(x)</small>
+        </div>
+
+        <div class="input-group">
+            <label>Nilai x mendekati (limit):</label>
+            <input type="text" id="limit-value" placeholder="contoh: 1">
+        </div>
+
+        <button class="action-btn" onclick="calculateLimit()">Hitung Limit</button>
+
+        <div class="result-box">
+            <h3>Hasil Limit:</h3>
+            <div id="limit-result"></div>
+            <h3>Analisis Numerik (Struktur Data - Array):</h3>
+            <div id="limit-approaches"></div>
+        </div>
+    </section>
+
+    <footer>
+        <p>Project Tugas: Kalkulus | Aljabar Linear | Struktur Data | Logika Informatika</p>
+    </footer>
+
+   <script>
+function showMenu(menu) {
+    document.getElementById('gauss-menu').classList.add('hidden');
+    document.getElementById('limit-menu').classList.add('hidden');
+
+    var buttons = document.querySelectorAll('.nav-btn');
+
+    for (var i = 0; i < buttons.length; i++) {
+        buttons[i].classList.remove('active');
+    }
+
+    if (menu === 'gauss') {
+        document.getElementById('gauss-menu').classList.remove('hidden');
+        buttons[0].classList.add('active');
+    } else {
+        document.getElementById('limit-menu').classList.remove('hidden');
+        buttons[1].classList.add('active');
+    }
+}
+
+// ===== MODUL 1: GAUSS-JORDAN SOLVER =====
+var stepsStack = [];
+
+function createMatrixInput() {
+    var size = parseInt(document.getElementById('matrix-size').value);
+    var container = document.getElementById('matrix-container');
+
+    if (size < 2 || size > 5) {
+        alert('Ukuran matriks minimal 2 dan maksimal 5');
+        return;
+    }
+
+    var html = '<table class="matrix-table">';
+    html += '<tr><th colspan="' + (size + 1) + '">Matriks Augmented [A|B]</th></tr>';
+
+    for (var i = 0; i < size; i++) {
+        html += '<tr>';
+
+        for (var j = 0; j <= size; j++) {
+            var placeholder = (j === size) ? 'Konstanta' : 'a' + (j + 1);
+
+            html += '<td>';
+            html += '<input type="text" class="matrix-cell"';
+            html += ' data-row="' + i + '"';
+            html += ' data-col="' + j + '"';
+            html += ' placeholder="' + placeholder + '">';
+            html += '</td>';
+        }
+
+        html += '</tr>';
+    }
+
+    html += '</table>';
+    container.innerHTML = html;
+}
+
+function getMatrix() {
+    var size = parseInt(document.getElementById('matrix-size').value);
+    var matrix = [];
+
+    for (var i = 0; i < size; i++) {
+        var row = [];
+
+        for (var j = 0; j <= size; j++) {
+            var cell = document.querySelector(
+                '.matrix-cell[data-row="' + i + '"][data-col="' + j + '"]'
+            );
+
+            var value = cell.value;
+
+            if (value === '') {
+                row.push(0);
+            } else if (isNaN(parseFloat(value))) {
+                alert('Input harus berupa angka!');
+                return null;
+            } else {
+                row.push(parseFloat(value));
+            }
+        }
+
+        matrix.push(row);
+    }
+
+    return matrix;
+}
+
+function matrixToTable(matrix) {
+    var html = '<table class="matrix-table">';
+
+    for (var i = 0; i < matrix.length; i++) {
+        html += '<tr>';
+
+        for (var j = 0; j < matrix[i].length; j++) {
+            html += '<td>' + matrix[i][j].toFixed(4) + '</td>';
+        }
+
+        html += '</tr>';
+    }
+
+    html += '</table>';
+
+    return html;
+}
+
+function solveGaussJordan() {
+    var matrix = getMatrix();
+
+    if (!matrix) return;
+
+    var n = matrix.length;
+
+    stepsStack = [];
+    stepsStack.push({
+        step: 'Mulai',
+        content: 'Memulai eliminasi Gauss-Jordan'
+    });
+
+    for (var i = 0; i < n; i++) {
+
+        if (matrix[i][i] === 0) {
+            var found = false;
+
+            for (var k = i + 1; k < n; k++) {
+                if (matrix[k][i] !== 0) {
+                    var temp = matrix[i];
+                    matrix[i] = matrix[k];
+                    matrix[k] = temp;
+
+                    found = true;
+
+                    stepsStack.push({
+                        step: 'Tukar Baris',
+                        content: 'Baris ' + (i + 1) +
+                                 ' ditukar dengan baris ' + (k + 1)
+                    });
+
+                    break;
+                }
+            }
+
+            if (!found) {
+                document.getElementById('gauss-result').innerHTML =
+                    '<span style="color:red">Tidak ada solusi unik</span>';
+                return;
+            }
+        }
+
+        var pivot = matrix[i][i];
+
+        for (var j = 0; j <= n; j++) {
+            matrix[i][j] = matrix[i][j] / pivot;
+        }
+
+        stepsStack.push({
+            step: 'Normalisasi',
+            content: 'Pivot baris ' + (i + 1) + ' dibuat menjadi 1'
+        });
+
+        for (var r = 0; r < n; r++) {
+            if (r !== i) {
+
+                var factor = matrix[r][i];
+
+                for (var c = 0; c <= n; c++) {
+                    matrix[r][c] =
+                        matrix[r][c] - factor * matrix[i][c];
+                }
+
+                if (Math.abs(factor) > 0.0001) {
+                    stepsStack.push({
+                        step: 'Eliminasi',
+                        content:
+                            'Menghilangkan elemen kolom ' +
+                            (i + 1) +
+                            ' pada baris ' +
+                            (r + 1)
+                    });
+                }
+            }
+        }
+
+        stepsStack.push({
+            step: 'Step ' + (i + 1),
+            content: matrixToTable(matrix)
+        });
+    }
+
+    var resultHTML = '<ul class="solution-list">';
+
+    for (var x = 0; x < n; x++) {
+        var variable = String.fromCharCode(120 + x);
+
+        resultHTML +=
+            '<li><strong>' +
+            variable +
+            '</strong> = ' +
+            matrix[x][n].toFixed(4) +
+            '</li>';
+    }
+
+    resultHTML += '</ul>';
+
+    document.getElementById('gauss-result').innerHTML = resultHTML;
+
+    var stepsHTML = '';
+
+    for (var s = 0; s < stepsStack.length; s++) {
+        stepsHTML +=
+            '<div class="step-item">' +
+            '<strong>' + stepsStack[s].step + ':</strong> ' +
+            stepsStack[s].content +
+            '</div>';
+    }
+
+    document.getElementById('gauss-steps').innerHTML = stepsHTML;
+}
+
+// ===== MODUL 2: LIMIT CALCULATOR =====
+function calculateLimit() {
+
+    var funcStr = document.getElementById('limit-function').value;
+    var xLimit = document.getElementById('limit-value').value;
+
+    if (!funcStr || !xLimit) {
+        alert('Masukkan fungsi dan nilai x!');
+        return;
+    }
+
+    try {
+
+        var node = math.parse(funcStr);
+        var compiled = node.compile();
+
+        var targetX = parseFloat(xLimit);
+
+        var rightApproach = [];
+        var leftApproach = [];
+
+        for (var i = 1; i <= 5; i++) {
+
+            var h = 0.001 * Math.pow(10, i - 1);
+
+            var xr = targetX + h;
+            var xl = targetX - h;
+
+            rightApproach.push({
+                x: xr,
+                y: compiled.evaluate({x: xr})
+            });
+
+            leftApproach.push({
+                x: xl,
+                y: compiled.evaluate({x: xl})
+            });
+        }
+
+        var directLimit = null;
+
+        try {
+            directLimit = compiled.evaluate({x: targetX});
+
+            if (!isFinite(directLimit) || isNaN(directLimit)) {
+                directLimit = null;
+            }
+        } catch (e) {
+            directLimit = null;
+        }
+
+        var avgRight = rightApproach[rightApproach.length - 1].y;
+        var avgLeft = leftApproach[leftApproach.length - 1].y;
+
+        var estimatedLimit = (avgRight + avgLeft) / 2;
+
+        var resultHTML;
+
+        if (directLimit !== null) {
+            resultHTML =
+                '<ul class="solution-list">' +
+                '<li><strong>Hasil:</strong> ' +
+                directLimit.toFixed(6) +
+                '</li>' +
+                '</ul>';
+        } else {
+            resultHTML =
+                '<ul class="solution-list">' +
+                '<li><strong>Limit ≈ </strong>' +
+                estimatedLimit.toFixed(6) +
+                '</li>' +
+                '</ul>';
+        }
+
+        document.getElementById('limit-result').innerHTML = resultHTML;
+
+        var tableHTML =
+            '<table class="approach-table">' +
+            '<tr>' +
+            '<th>x Kiri</th>' +
+            '<th>f(x)</th>' +
+            '<th>x Kanan</th>' +
+            '<th>f(x)</th>' +
+            '</tr>';
+
+        for (var p = 0; p < leftApproach.length; p++) {
+
+            tableHTML +=
+                '<tr>' +
+                '<td>' + leftApproach[p].x.toFixed(6) + '</td>' +
+                '<td>' + leftApproach[p].y.toFixed(6) + '</td>' +
+                '<td>' + rightApproach[p].x.toFixed(6) + '</td>' +
+                '<td>' + rightApproach[p].y.toFixed(6) + '</td>' +
+                '</tr>';
+        }
+
+        tableHTML += '</table>';
+
+        document.getElementById('limit-approaches').innerHTML = tableHTML;
+
+    } catch (error) {
+
+        document.getElementById('limit-result').innerHTML =
+            '<span style="color:red">' +
+            error.message +
+            '</span>';
+
+        document.getElementById('limit-approaches').innerHTML = '';
+    }
+}
+
+// Membuat matriks default saat halaman dibuka
+window.onload = function() {
+    createMatrixInput();
+};
+   </script>
